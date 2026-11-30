@@ -1,0 +1,37 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: arpit-routray-deploy
+  labels:
+    app: arpit-routray-deploy-lbl
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: arpit-routray-app
+  template:
+    metadata:
+      labels:
+        app: larpit-routray-app
+    spec:
+      containers:
+      - name: arpit-routray-container
+        image: arpitroutray123/pljavawebappimg:latest
+        ports:
+        - containerPort: 8080
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: arpit-routray-np-service
+  labels:
+    app: arpit-routray-app
+spec:
+  selector:
+    app: arpit-routray-deploy-lbl
+
+  type: NodePort
+  ports:
+  - nodePort: 31028
+    port: 8080
+    targetPort: 8080	
